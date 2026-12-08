@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7c4dff">
+  <title>شهر ریاضی سوم | ماجراجویی با میلو</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brandmark">🦊</div>
+        <div>شهر ریاضی سوم<small>بازی و یادگیری ریاضی کلاس سوم ✨</small></div>
+      </div>
+      <div class="top-actions">
+        <button class="pill" onclick="toggleClassMode()" id="classBtn">🏫 حالت کلاس خاموش</button>
+        <button class="pill" onclick="toggleMusic()" id="musicBtn">🎵 آهنگ روشن</button>
+        <button class="pill" onclick="toggleSound()" id="soundBtn">🔊 صدا روشن</button>
+      </div>
+    </div>
+
+    <section class="screen active" id="hubHome">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="kicker">🌈 ویژه پایه سوم ابتدایی • با میلو و دوستانش</span>
+          <h1>به شهر جادویی<br>ریاضی سوم خوش آمدی!</h1>
+          <p>هر سرزمین را که دوست داری انتخاب کن، بازی کن، ستاره جمع کن و دوستان جدید میلو را آزاد کن!</p>
+          <div class="hero-actions">
+            <a class="primary btn-link" href="world.html?world=mixed">🎯 آزمونک مرور کل کتاب</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit"></div>
+          <span class="float f1">⭐</span>
+          <span class="float f2">🍕</span>
+          <span class="float f3">⏰</span>
+          <div class="mascot" id="hubMascot" title="روی میلو بزن!">🦊</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>🗺️ سرزمین‌های ریاضی سوم</h2><span>سرزمین دلخواهت را انتخاب کن!</span>
+      </div>
+
+      <div class="worlds-grid">
+        <a class="mode m1 world-card" href="world.html?world=multiplication">
+          <div class="emoji">✖️</div>
+          <h3>سرزمین ضرب</h3>
+          <p>مأموریت قهرمانی، شهر جدول ضرب، ضرب تصویری و جای خالی!</p>
+          <span class="world-tag">۴ بازی شاد</span>
+        </a>
+
+        <a class="mode m2 world-card" href="world.html?world=division">
+          <div class="emoji">➗</div>
+          <h3>سرزمین تقسیم</h3>
+          <p>تقسیم تصویری بین سبدها، رابطه ضرب و تقسیم و چالش تقسیم.</p>
+          <span class="world-tag">۳ بخش</span>
+        </a>
+
+        <a class="mode m3 world-card" href="world.html?world=fractions">
+          <div class="emoji">🍕</div>
+          <h3>سرزمین کسرها</h3>
+          <p>تشخیص کسر از روی شکل، رنگ‌آمیزی پیتزا و مقایسه کسرها!</p>
+          <span class="world-tag">۳ بخش</span>
+        </a>
+
+        <a class="mode m4 world-card" href="world.html?world=clock">
+          <div class="emoji">⏰</div>
+          <h3>سرزمین ساعت و زمان</h3>
+          <p>خواندن ساعت عقربه‌ای، ساعت ۲۴ ساعته صبح و بعدازظهر و زمان گذشته.</p>
+          <span class="world-tag">۳ بخش</span>
+        </a>
+
+        <a class="mode m6 world-card" href="world.html?world=numbers">
+          <div class="emoji">🔢</div>
+          <h3>الگوها و عددهای چهاررقمی</h3>
+          <p>کشف الگوهای عددی، ارزش مکانی و مقایسه عددهای بزرگ.</p>
+          <span class="world-tag">۳ بخش</span>
+        </a>
+
+        <a class="mode m5 world-card world-mixed" href="world.html?world=mixed">
+          <div class="emoji">🎯</div>
+          <h3>آزمونک مرور کل کتاب</h3>
+          <p>۱۰ سوال ترکیبی از ضرب، تقسیم، کسر، ساعت و الگوها برای آمادگی کامل!</p>
+          <span class="world-tag">چالش جامع</span>
+        </a>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="panel">
+          <h3>🌟 مسیر پیشرفت کل تو</h3>
+          <div style="display:flex;justify-content:space-between;font-weight:800">
+            <span>قهرمان ریاضی سوم</span>
+            <span><b id="hubStars">۰</b> ستاره</span>
+          </div>
+          <div class="progress-line"><span id="hubProgress"></span></div>
+          <small id="hubProgressText" style="color:#8b7cae;font-weight:700">با هر بازی در هر سرزمین، ستاره‌هایت اینجا جمع می‌شوند!</small>
+        </div>
+        <div class="panel">
+          <h3>🐾 کلکسیون دوستان میلو</h3>
+          <div class="companions-row" id="companionsRow"></div>
+          <small id="companionHint" style="display:block;margin-top:8px;color:#8b7cae;font-weight:700"></small>
+        </div>
+      </div>
+
+      <footer>ساخته‌شده برای یادگیری شاد ریاضی پایه سوم ابتدایی 💜 • مناسب خانه و کلاس</footer>
+    </section>
+  </div>
+
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/hub.js"></script>
+</body>
+
+</html>

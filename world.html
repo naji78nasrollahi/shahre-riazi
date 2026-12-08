@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7c4dff">
+  <title>شهر ریاضی سوم</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brandmark" id="worldBrandMark">✖️</div>
+        <div><span id="worldTitle">سرزمین ریاضی</span><small id="worldSubtitle">ریاضی کلاس سوم ابتدایی ✨</small></div>
+      </div>
+      <div class="top-actions">
+        <a class="pill btn-link" href="index.html">🏙️ شهر ریاضی</a>
+        <button class="pill" onclick="toggleClassMode()" id="classBtn">🏫 حالت کلاس خاموش</button>
+        <button class="pill" onclick="toggleMusic()" id="musicBtn">🎵 آهنگ روشن</button>
+        <button class="pill" onclick="toggleSound()" id="soundBtn">🔊 صدا روشن</button>
+      </div>
+    </div>
+
+    <section class="screen active" id="worldMenuScreen">
+      <div class="game-top">
+        <a class="back btn-link" href="index.html">🏠 برگشت به شهر ریاضی</a>
+        <div class="statbar">
+          <div class="stat">⭐ <span id="menuStars">۰</span></div>
+        </div>
+      </div>
+      <div class="game-card">
+        <span class="game-label" id="worldMenuBadge">انتخاب بخش</span>
+        <h2 id="worldMenuHeading" style="margin:14px 0 6px;font-weight:900">کدام بازی را شروع کنیم؟</h2>
+        <p class="subtext" id="worldMenuDesc" style="margin-top:0">یکی از بخش‌های زیر را انتخاب کن!</p>
+        <div class="world-modes" id="worldModesGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="worldGameScreen">
+      <div class="game-top">
+        <div class="game-top-start">
+          <button class="back" onclick="exitWorldGame()">🏠 خروج</button>
+          <div class="game-audio-mini">
+            <button class="mini-pill" onclick="toggleMusic()" id="gameMusicBtn" aria-label="تغییر وضعیت آهنگ">🎵</button>
+            <button class="mini-pill" onclick="toggleSound()" id="gameSoundBtn" aria-label="تغییر وضعیت صدا">🔊</button>
+          </div>
+        </div>
+        <div class="statbar">
+          <div class="stat" id="wModeLabel">🎮 بازی</div>
+          <div class="stat" id="wScoreWrap">⭐ <span id="wScore">۰</span></div>
+          <div class="stat" id="wCounter">🎯 ۱ از ۱۰</div>
+          <div class="stat" id="wBestStat" style="display:none">🏅 رکورد: <span id="wBestSpeed">۰</span></div>
+          <div class="stat" id="wTimer" style="display:none">⏱ ۶۰</div>
+        </div>
+      </div>
+      <div class="game-card" id="wGameCard">
+        <div class="speed-hud" id="wSpeedHud" style="display:none">
+          <div class="speed-meta">
+            <span class="streak-pill" id="wStreakPill">⚡ زنجیره: ۰</span>
+            <span class="speed-pop" id="wSpeedPop"></span>
+          </div>
+          <div class="speed-bar"><span id="wSpeedBarFill"></span></div>
+        </div>
+        <span class="game-label" id="wQuestionLabel">سوال ۱ از ۱۰</span>
+        <div class="question" id="wQuestion"></div>
+        <div class="subtext" id="wSubtext"></div>
+        <div id="wStage"></div>
+        <div id="wAnswers" class="answers"></div>
+        <div class="game-action-area" id="wActionArea">
+          <div class="feedback" id="wFeedback"></div>
+          <button class="bigbtn" id="wNextBtn" onclick="nextWorldQuestion()" style="display:none">سوال بعدی ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="worldEndScreen">
+      <div class="game-card end-card">
+        <div class="end-emoji" id="wEndEmoji">🏆</div>
+        <div class="end-title" id="wEndTitle">آفرین قهرمان!</div>
+        <p id="wEndMessage">عالی بودی!</p>
+        <div class="end-stars-box">⭐ <span id="wEndScore">۰</span> ستاره گرفتی</div>
+        <div class="end-actions">
+          <button class="primary" onclick="restartWorldMode()">دوباره بازی کن 🔁</button>
+          <button class="bigbtn" id="wBackMenuBtn" onclick="backToWorldMenu()">بخش‌های این سرزمین</button>
+          <a class="bigbtn btn-link" href="index.html">🏙️ شهر ریاضی</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/world.js"></script>
+</body>
+
+</html>

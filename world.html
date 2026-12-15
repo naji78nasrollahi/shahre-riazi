@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#7c4dff">
   <title>شهر ریاضی سوم</title>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/companions.js"></script>
 </head>
 
 <body>
@@ -17,10 +18,11 @@
         <div><span id="worldTitle">سرزمین ریاضی</span><small id="worldSubtitle">ریاضی کلاس سوم ابتدایی ✨</small></div>
       </div>
       <div class="top-actions">
-        <a class="pill btn-link" href="index.html">🏙️ شهر ریاضی</a>
-        <button class="pill" onclick="toggleClassMode()" id="classBtn">🏫 حالت کلاس خاموش</button>
+        <button class="pill companion-pill" id="worldCompanionBtn" onclick="openCompanionPicker()" aria-haspopup="dialog" title="تغییر دوست">
+          <span id="worldCompanionIcon">🦊</span>
+          <span class="hide-sm" id="worldCompanionName">میلو روباه</span>
+        </button>
         <button class="pill" onclick="toggleMusic()" id="musicBtn">🎵 آهنگ روشن</button>
-        <button class="pill" onclick="toggleSound()" id="soundBtn">🔊 صدا روشن</button>
       </div>
     </div>
 
@@ -45,7 +47,6 @@
           <button class="back" onclick="exitWorldGame()">🏠 خروج</button>
           <div class="game-audio-mini">
             <button class="mini-pill" onclick="toggleMusic()" id="gameMusicBtn" aria-label="تغییر وضعیت آهنگ">🎵</button>
-            <button class="mini-pill" onclick="toggleSound()" id="gameSoundBtn" aria-label="تغییر وضعیت صدا">🔊</button>
           </div>
         </div>
         <div class="statbar">
@@ -89,10 +90,26 @@
         </div>
       </div>
     </section>
+
+    <div class="companion-modal" id="companionModal" hidden>
+      <div class="companion-sheet" role="dialog" aria-modal="true" aria-labelledby="companionTitle" aria-describedby="companionDesc">
+        <div class="companion-head">
+          <div>
+            <h2 id="companionTitle">🐾 دوستت را انتخاب کن</h2>
+            <p id="companionDesc">هر دوست، تم رنگی کل شهر ریاضی را عوض می‌کند!</p>
+          </div>
+          <button type="button" class="companion-close" onclick="closeCompanionPicker()" aria-label="بستن">✕</button>
+        </div>
+        <div class="companion-options" id="companionOptions"></div>
+        <small class="companion-foot" id="companionFoot"></small>
+      </div>
+    </div>
   </div>
 
   <script src="assets/js/audio.js"></script>
+  <script src="assets/js/hub.js"></script>
   <script src="assets/js/world.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>

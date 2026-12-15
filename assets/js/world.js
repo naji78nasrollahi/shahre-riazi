@@ -1,13 +1,13 @@
+(function () {
 const $ = id => document.getElementById(id);
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 
-let soundOn = window.GameAudio ? GameAudio.isSoundEnabled() : true;
-let classMode = localStorage.getItem('zd_class_mode') === '1';
+// Class mode is always on; it is no longer a user-facing toggle.
+const classMode = true;
 let totalStars = +(localStorage.getItem('zd_stars') || 0);
 let bestSpeed = +(localStorage.getItem('zd_speed') || 0);
 
-const params = new URLSearchParams(window.location.search);
-const worldKey = params.get('world') || 'multiplication';
+let worldKey = 'multiplication';
 
 let currentModeKey = '';
 let questions = [];
@@ -132,52 +132,6 @@ function pickVisualTheme() {
   return VISUAL_THEMES[idx];
 }
 
-function syncAudioButtons() {
-  const musicOn = soundOn && (!window.GameAudio || GameAudio.isMusicEnabled());
-  $('soundBtn').textContent = soundOn ? '🔊 صدا روشن' : '🔇 صدا خاموش';
-  $('musicBtn').textContent = musicOn ? '🎵 آهنگ روشن' : '🎵 آهنگ خاموش';
-  if ($('gameSoundBtn')) {
-    $('gameSoundBtn').textContent = soundOn ? '🔊' : '🔇';
-    $('gameSoundBtn').classList.toggle('is-off', !soundOn);
-  }
-  if ($('gameMusicBtn')) {
-    $('gameMusicBtn').textContent = '🎵';
-    $('gameMusicBtn').classList.toggle('is-off', !musicOn);
-  }
-}
-
-function syncClassButton() {
-  document.body.classList.toggle('class-mode', classMode);
-  $('classBtn').innerHTML = classMode
-    ? '🏫 <span class="hide-sm">حالت </span>کلاس روشن'
-    : '🏫 <span class="hide-sm">حالت </span>کلاس خاموش';
-}
-
-function toggleClassMode() {
-  classMode = !classMode;
-  localStorage.setItem('zd_class_mode', classMode ? '1' : '0');
-  syncClassButton();
-  sfx('click');
-}
-
-function toggleSound() {
-  soundOn = window.GameAudio ? GameAudio.setSoundEnabled(!soundOn) : !soundOn;
-  syncAudioButtons();
-  if (soundOn) sfx('correct');
-}
-
-function toggleMusic() {
-  if (!window.GameAudio) return;
-  if (!soundOn) {
-    soundOn = GameAudio.setSoundEnabled(true);
-    GameAudio.setMusicEnabled(true);
-  } else {
-    GameAudio.setMusicEnabled(!GameAudio.isMusicEnabled());
-  }
-  syncAudioButtons();
-  if (soundOn) sfx('click');
-}
-
 function clearTimers() {
   clearInterval(timerId);
   clearTimeout(speedNextTimer);
@@ -210,7 +164,7 @@ function polar(cx, cy, r, deg) {
   return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
 }
 
-function pieSvg(den, num, interactive, color = '#ff79b7') {
+function pieSvg(den, num, interactive, color = 'var(--theme-pie-a)') {
   const cx = 100, cy = 100, r = 84;
   let slices = '';
   for (let i = 0; i < den; i++) {
@@ -222,9 +176,10 @@ function pieSvg(den, num, interactive, color = '#ff79b7') {
     const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
     const cls = interactive ? 'class="slice-btn"' : '';
     const onclick = interactive ? `onclick="toggleSlice(${i}, this)"` : '';
-    slices += `<path ${cls} data-slice="${i}" d="${d}" fill="${filled ? color : '#fff8ee'}" stroke="#593d88" stroke-width="3" ${onclick}/>`;
+    const fill = filled ? color : 'var(--theme-pie-empty)';
+    slices += `<path ${cls} data-slice="${i}" data-fill="${color}" d="${d}" style="fill:${fill};stroke:var(--theme-line)" stroke-width="3" ${onclick}/>`;
   }
-  return `<svg class="pie-svg" viewBox="0 0 200 200" aria-label="شکل کسر">${slices}<circle cx="100" cy="100" r="84" fill="none" stroke="#593d88" stroke-width="4"/></svg>`;
+  return `<svg class="pie-svg" viewBox="0 0 200 200" aria-label="شکل کسر">${slices}<circle cx="100" cy="100" r="84" fill="none" style="stroke:var(--theme-line)" stroke-width="4"/></svg>`;
 }
 
 function clockSvg(hour, min) {
@@ -233,19 +188,19 @@ function clockSvg(hour, min) {
   for (let i = 1; i <= 12; i++) {
     const ang = -90 + i * 30;
     const [nx, ny] = polar(cx, cy, 67, ang);
-    nums += `<text x="${nx.toFixed(1)}" y="${(ny + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#48327d">${fa(i)}</text>`;
+    nums += `<text x="${nx.toFixed(1)}" y="${(ny + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" style="fill:var(--theme-line)">${fa(i)}</text>`;
   }
   const minAng = -90 + min * 6;
   const hourAng = -90 + ((hour % 12) + min / 60) * 30;
   const [mx, my] = polar(cx, cy, 58, minAng);
   const [hx, hy] = polar(cx, cy, 38, hourAng);
   return `<svg class="clock-svg" viewBox="0 0 200 200" aria-label="ساعت">
-    <circle cx="100" cy="100" r="90" fill="#ffffff" stroke="#8f6cf6" stroke-width="7"/>
-    <circle cx="100" cy="100" r="83" fill="#faf7ff" stroke="#efe6ff" stroke-width="2"/>
+    <circle cx="100" cy="100" r="90" style="fill:#ffffff;stroke:var(--theme-accent)" stroke-width="7"/>
+    <circle cx="100" cy="100" r="83" style="fill:var(--theme-surface-soft);stroke:var(--theme-border)" stroke-width="2"/>
     ${nums}
-    <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#48327d" stroke-width="7" stroke-linecap="round"/>
-    <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#ff6fae" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="100" cy="100" r="6" fill="#7651e8"/>
+    <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--theme-line)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--theme-accent-2)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="6" style="fill:var(--theme-accent)"/>
   </svg>`;
 }
 
@@ -334,7 +289,7 @@ function makeWorldQuestion(m) {
     return {
       mode: m,
       ans,
-      questionHtml: `<div style="font-size:clamp(22px,4vw,30px);color:#805ce3;width:100%" dir="ltr">${fa(a)} × ${fa(b)} = ${fa(prod)}</div><div dir="ltr">${fa(prod)} <span class="op">÷</span> ${fa(shown)} <span class="op">=</span> ؟</div>`,
+      questionHtml: `<div style="font-size:clamp(22px,4vw,30px);color:var(--theme-accent);width:100%" dir="ltr">${fa(a)} × ${fa(b)} = ${fa(prod)}</div><div dir="ltr">${fa(prod)} <span class="op">÷</span> ${fa(shown)} <span class="op">=</span> ؟</div>`,
       subtext: 'از روی ضرب بالا، جواب تقسیم را پیدا کن!',
       options: uniqueNumOptions(ans, 2, 10).map(v => ({ val: v, label: fa(v) }))
     };
@@ -356,7 +311,7 @@ function makeWorldQuestion(m) {
   if (m === 'frac_read') {
     const den = rand(2, 8);
     const num = rand(1, den - 1);
-    const colors = ['#ff79b7', '#73e6c2', '#ffd65a', '#68c8ff'];
+    const colors = ['var(--theme-pie-a)', 'var(--theme-pie-b)', 'var(--theme-pie-c)', 'var(--theme-pie-d)'];
     const color = colors[rand(0, colors.length - 1)];
     const ansKey = `${num}/${den}`;
     const opts = [{ val: ansKey, n: num, d: den }];
@@ -789,12 +744,12 @@ function renderWorldQuestion() {
   } else if (q.mode === 'frac_read') {
     stage.innerHTML = `<div class="visual-board">${pieSvg(q.den, q.num, false, q.color)}</div>`;
   } else if (q.mode === 'frac_paint') {
-    stage.innerHTML = `<div class="visual-board">${pieSvg(q.den, 0, true, '#ff79b7')}</div>
+    stage.innerHTML = `<div class="visual-board">${pieSvg(q.den, 0, true, 'var(--theme-accent-2)')}</div>
       <button class="bigbtn paint-submit-btn" id="wPaintSubmitBtn" onclick="submitPaint(${q.num})">بررسی رنگ‌آمیزی ✓</button>`;
   } else if (q.mode === 'frac_compare') {
     stage.innerHTML = `<div class="visual-board" dir="ltr">
-      <div>${pieSvg(q.d1, q.n1, false, '#ff79b7')}<div style="font-weight:900;margin-top:4px">${fracHtml(q.n1, q.d1)}</div></div>
-      <div>${pieSvg(q.d2, q.n2, false, '#68c8ff')}<div style="font-weight:900;margin-top:4px">${fracHtml(q.n2, q.d2)}</div></div>
+      <div>${pieSvg(q.d1, q.n1, false, 'var(--theme-pie-a)')}<div style="font-weight:900;margin-top:4px">${fracHtml(q.n1, q.d1)}</div></div>
+      <div>${pieSvg(q.d2, q.n2, false, 'var(--theme-pie-b)')}<div style="font-weight:900;margin-top:4px">${fracHtml(q.n2, q.d2)}</div></div>
     </div>`;
   } else if (q.mode === 'clock_read') {
     stage.innerHTML = `<div class="visual-board">${clockSvg(q.h, q.min)}</div>`;
@@ -804,7 +759,7 @@ function renderWorldQuestion() {
   } else if (q.mode === 'clock_elapsed') {
     stage.innerHTML = `<div class="clock-mini-row" dir="ltr">
       <div>${clockSvg(q.h1, q.m1)}<div style="font-weight:900">${timeFa(q.h1, q.m1)}</div></div>
-      <div style="font-size:26px;font-weight:900;color:#805ce3">تا</div>
+      <div style="font-size:26px;font-weight:900;color:var(--theme-accent)">تا</div>
       <div>${clockSvg(q.h2, q.m2)}<div style="font-weight:900">${timeFa(q.h2, q.m2)}</div></div>
     </div>`;
   } else if (q.mode === 'num_place' && q.placeParts) {
@@ -847,11 +802,11 @@ function toggleSlice(idx, el) {
   if (answered) return;
   if (paintSelected.has(idx)) {
     paintSelected.delete(idx);
-    el.setAttribute('fill', '#fff8ee');
+    el.style.fill = 'var(--theme-pie-empty)';
     sfx('deselect');
   } else {
     paintSelected.add(idx);
-    el.setAttribute('fill', '#ff79b7');
+    el.style.fill = el.dataset.fill || 'var(--theme-accent-2)';
     sfx('type', paintSelected.size);
   }
 }
@@ -986,9 +941,14 @@ function restartWorldMode() {
   startWorldMode(currentModeKey);
 }
 
+function navigateHome() {
+  if (window.AppNav) window.AppNav.go('index.html');
+  else window.location.href = 'index.html';
+}
+
 function backToWorldMenu() {
   if (worldKey === 'mixed') {
-    window.location.href = 'index.html';
+    navigateHome();
     return;
   }
   showScreen('worldMenuScreen');
@@ -996,14 +956,15 @@ function backToWorldMenu() {
 
 function exitWorldGame() {
   if (worldKey === 'mixed') {
-    window.location.href = 'index.html';
+    navigateHome();
   } else {
     showScreen('worldMenuScreen');
   }
 }
 
 function confetti() {
-  const symbols = ['⭐', '✨', '🌈', '💜', '🎉', '🟡'];
+  const symbols = (window.Companions && Companions.selected().confetti)
+    || ['⭐', '✨', '🌈', '💜', '🎉', '🟡'];
   for (let i = 0; i < 24; i++) {
     const e = document.createElement('div');
     e.className = 'confetti';
@@ -1015,20 +976,41 @@ function confetti() {
   }
 }
 
-function initWorldPage() {
+function initWorldPage(nextWorldKey) {
+  worldKey = nextWorldKey || 'multiplication';
+  totalStars = +(localStorage.getItem('zd_stars') || 0);
+  bestSpeed = +(localStorage.getItem('zd_speed') || 0);
+
+  clearTimers();
+  currentModeKey = '';
+  questions = [];
+  qi = 0;
+  score = 0;
+  answered = false;
+  divStep = 0;
+  paintSelected = new Set();
+  visualCounted = 0;
+  lastVisualThemeIdx = -1;
+  seconds = 60;
+  speedCount = 0;
+  speedStreak = 0;
+  bestSpeedStreak = 0;
+
   syncAudioButtons();
-  syncClassButton();
+  document.body.classList.toggle('class-mode', classMode);
   const w = WORLDS[worldKey] || WORLDS.multiplication;
   $('worldBrandMark').textContent = w.icon;
   $('worldTitle').textContent = w.title;
   $('worldSubtitle').textContent = w.subtitle;
   $('menuStars').textContent = fa(totalStars);
+  if (window.applyCompanion) window.applyCompanion();
 
   if (worldKey === 'mixed' || !w.modes.length) {
     startWorldMode('mixed');
     return;
   }
 
+  showScreen('worldMenuScreen', true);
   $('worldMenuBadge').textContent = `${w.icon} ${w.title}`;
   $('worldMenuHeading').textContent = `در ${w.title} کدام بازی را شروع کنیم؟`;
   $('worldMenuDesc').textContent = w.desc;
@@ -1044,4 +1026,25 @@ function initWorldPage() {
   `).join('');
 }
 
-initWorldPage();
+function leaveWorldPage() {
+  clearTimers();
+  document.querySelectorAll('.confetti').forEach(el => el.remove());
+}
+
+Object.assign(window, {
+  toggleSlice,
+  openTable,
+  clickTableRow,
+  backToTables,
+  clickVisualGroup,
+  stepDivision,
+  submitPaint,
+  checkWorldOption,
+  startWorldMode,
+  nextWorldQuestion,
+  restartWorldMode,
+  backToWorldMenu,
+  exitWorldGame
+});
+window.WorldPage = { init: initWorldPage, leave: leaveWorldPage };
+})();

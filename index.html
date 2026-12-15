@@ -7,38 +7,42 @@
   <meta name="theme-color" content="#7c4dff">
   <title>شهر ریاضی سوم | ماجراجویی با میلو</title>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/companions.js"></script>
 </head>
 
 <body>
   <div class="app">
     <div class="topbar">
       <div class="brand">
-        <div class="brandmark">🦊</div>
+        <button type="button" class="brandmark" id="hubBrandMark" onclick="openCompanionPicker()" aria-haspopup="dialog" title="دوستت را عوض کن!">🦊</button>
         <div>شهر ریاضی سوم<small>بازی و یادگیری ریاضی کلاس سوم ✨</small></div>
       </div>
       <div class="top-actions">
-        <button class="pill" onclick="toggleClassMode()" id="classBtn">🏫 حالت کلاس خاموش</button>
         <button class="pill" onclick="toggleMusic()" id="musicBtn">🎵 آهنگ روشن</button>
-        <button class="pill" onclick="toggleSound()" id="soundBtn">🔊 صدا روشن</button>
       </div>
     </div>
 
     <section class="screen active" id="hubHome">
       <div class="hero">
         <div class="hero-copy">
-          <span class="kicker">🌈 ویژه پایه سوم ابتدایی • با میلو و دوستانش</span>
+          <span class="kicker" id="heroKicker">🌈 ویژه پایه سوم ابتدایی • با میلو و دوستانش</span>
           <h1>به شهر جادویی<br>ریاضی سوم خوش آمدی!</h1>
           <p>هر سرزمین را که دوست داری انتخاب کن، بازی کن، ستاره جمع کن و دوستان جدید میلو را آزاد کن!</p>
           <div class="hero-actions">
             <a class="primary btn-link" href="world.html?world=mixed">🎯 آزمونک مرور کل کتاب</a>
+            <button type="button" class="secondary-hero" onclick="openCompanionPicker()" aria-haspopup="dialog">
+              <span id="heroCompanionIcon">🦊</span>
+              <span id="heroCompanionName">میلو روباه</span>
+              <span class="swap-hint">تغییر دوست 🔁</span>
+            </button>
           </div>
         </div>
         <div class="hero-art">
           <div class="orbit"></div>
-          <span class="float f1">⭐</span>
-          <span class="float f2">🍕</span>
-          <span class="float f3">⏰</span>
-          <div class="mascot" id="hubMascot" title="روی میلو بزن!">🦊</div>
+          <span class="float f1" id="hubFloat1">⭐</span>
+          <span class="float f2" id="hubFloat2">🍕</span>
+          <span class="float f3" id="hubFloat3">⏰</span>
+          <button type="button" class="mascot" id="hubMascot" onclick="openCompanionPicker()" aria-haspopup="dialog" title="روی میلو بزن!" aria-label="انتخاب دوست میلو">🦊</button>
         </div>
       </div>
 
@@ -98,21 +102,37 @@
             <span><b id="hubStars">۰</b> ستاره</span>
           </div>
           <div class="progress-line"><span id="hubProgress"></span></div>
-          <small id="hubProgressText" style="color:#8b7cae;font-weight:700">با هر بازی در هر سرزمین، ستاره‌هایت اینجا جمع می‌شوند!</small>
+          <small id="hubProgressText" style="color:var(--theme-muted);font-weight:700">با هر بازی در هر سرزمین، ستاره‌هایت اینجا جمع می‌شوند!</small>
         </div>
         <div class="panel">
           <h3>🐾 کلکسیون دوستان میلو</h3>
           <div class="companions-row" id="companionsRow"></div>
-          <small id="companionHint" style="display:block;margin-top:8px;color:#8b7cae;font-weight:700"></small>
+          <small id="companionHint" style="display:block;margin-top:8px;color:var(--theme-muted);font-weight:700"></small>
         </div>
       </div>
 
-      <footer>ساخته‌شده برای یادگیری شاد ریاضی پایه سوم ابتدایی 💜 • مناسب خانه و کلاس</footer>
+      <footer>ساخته‌شده برای یادگیری شاد ریاضی پایه سوم ابتدایی ✨ • مناسب خانه و کلاس</footer>
     </section>
+
+    <div class="companion-modal" id="companionModal" hidden>
+      <div class="companion-sheet" role="dialog" aria-modal="true" aria-labelledby="companionTitle" aria-describedby="companionDesc">
+        <div class="companion-head">
+          <div>
+            <h2 id="companionTitle">🐾 دوستت را انتخاب کن</h2>
+            <p id="companionDesc">هر دوست، تم رنگی کل شهر ریاضی را عوض می‌کند!</p>
+          </div>
+          <button type="button" class="companion-close" onclick="closeCompanionPicker()" aria-label="بستن">✕</button>
+        </div>
+        <div class="companion-options" id="companionOptions"></div>
+        <small class="companion-foot" id="companionFoot"></small>
+      </div>
+    </div>
   </div>
 
   <script src="assets/js/audio.js"></script>
   <script src="assets/js/hub.js"></script>
+  <script src="assets/js/world.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>

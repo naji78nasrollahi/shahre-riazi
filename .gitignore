@@ -1,0 +1,35 @@
+# ── OS / FINDER ─────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ── EDITORS / IDES ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ── DEPENDENCIES / BUILD OUTPUT ─────────────────────────────
+node_modules/
+dist/
+build/
+.cache/
+
+# ── ENVIRONMENT / SECRETS ───────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── LOGS / TEMP ─────────────────────────────────────────────
+*.log
+*.tmp.*
+coverage/
+
+# ── LOCAL TOOLING ───────────────────────────────────────────
+.claude/settings.local.json
+.claude/worktrees/

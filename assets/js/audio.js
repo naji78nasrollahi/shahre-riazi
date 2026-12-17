@@ -16,6 +16,21 @@
   const BGM_VOLUME = 0.35;
   const BGM_DUCK_VOLUME = 0.1;
   let bgmAudio = null;
+  let musicUnlocked = false;
+
+  function ensureBgm() {
+    if (bgmAudio) return bgmAudio;
+    bgmAudio = new Audio();
+    bgmAudio.loop = true;
+    bgmAudio.preload = 'auto';
+    bgmAudio.src = BGM_SRC;
+    applyBgmVolume();
+    bgmAudio.addEventListener('canplay', () => {
+      if (musicEnabled && !document.hidden) startMusic();
+    });
+    bgmAudio.load();
+    return bgmAudio;
+  }
 
   const NOTE = {
     D2: 73.42, E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, B2: 123.47,
@@ -92,14 +107,19 @@
   function startMusic() {
     if (!musicEnabled) return;
     ensureContext();
-    if (!bgmAudio) {
-      bgmAudio = new Audio(BGM_SRC);
-      bgmAudio.loop = true;
-      bgmAudio.preload = 'auto';
-    }
+    const audio = ensureBgm();
     applyBgmVolume();
-    const p = bgmAudio.play();
-    if (p && p.catch) p.catch(() => {});
+    if (!audio.paused) return;
+    const p = audio.play();
+    if (p && p.then) {
+      p.then(() => {
+        musicUnlocked = true;
+      }).catch(() => {
+        musicUnlocked = false;
+      });
+    } else {
+      musicUnlocked = true;
+    }
   }
 
   function stopMusic() {
@@ -234,20 +254,26 @@
   }
 
   function unlockAudio() {
+    if (!musicEnabled || musicUnlocked) return;
     ensureContext();
-    if (musicEnabled) startMusic();
+    startMusic();
   }
 
-  // Unlock Web Audio on first user interaction
-  ['pointerdown', 'keydown'].forEach(evt => {
-    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+  const GESTURE_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+  GESTURE_EVENTS.forEach(evt => {
+    window.addEventListener(evt, unlockAudio, { capture: true, passive: true });
   });
+
+  // Try to start right away (desktop / high media-engagement devices allow it);
+  // if the browser blocks autoplay, the gesture listeners above retry on first touch/click.
+  ensureBgm();
+  unlockAudio();
 
   // Pause scheduler smoothly when tab is hidden
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopMusic();
-    } else if (musicEnabled && ctx) {
+    } else if (musicEnabled) {
       startMusic();
     }
   });

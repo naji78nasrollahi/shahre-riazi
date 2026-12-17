@@ -13,3 +13,9 @@
 - `world.html` — شهر ریاضی
 - `assets/css/` — استایلها
 - `assets/js/` — منطق بازی، صدا و شخصیتها
+- `assets/audio/` — آهنگ پس‌زمینهٔ بازی
+
+## اعتبارها
+
+- آهنگ پس‌زمینه: «Happy Alley» از Kevin MacLeod (<https://incompetech.com>) — تحت مجوز
+  [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).

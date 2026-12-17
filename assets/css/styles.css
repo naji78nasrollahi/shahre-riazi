@@ -2400,6 +2400,237 @@ footer {
   }
 }
 
+@media(min-width:761px) {
+  body.in-game .topbar {
+    display: none
+  }
+
+  body.in-game .game-audio-mini {
+    display: inline-flex
+  }
+
+  body.in-game .app {
+    padding: 10px 18px 16px
+  }
+
+  body.in-game .game-top {
+    margin: 0 0 clamp(6px, 1.4vh, 10px)
+  }
+
+  body.in-game .game-card {
+    max-width: 940px;
+    padding: clamp(10px, 2.2vh, 16px) clamp(18px, 3vw, 28px);
+    border-radius: 26px
+  }
+
+  body.in-game .game-label {
+    padding: 5px 12px;
+    font-size: 12px
+  }
+
+  body.in-game .question,
+  body.class-mode.in-game .question {
+    font-size: clamp(28px, 6vh, 54px);
+    margin: clamp(6px, 1.5vh, 10px) 0
+  }
+
+  body.in-game .question.question-text,
+  body.class-mode.in-game .question.question-text {
+    font-size: clamp(20px, 3.4vh, 32px);
+    line-height: 1.35
+  }
+
+  body.in-game .subtext {
+    margin-top: -4px;
+    font-size: 13.5px;
+    line-height: 1.5
+  }
+
+  body.in-game .speed-hud {
+    margin-bottom: 8px
+  }
+
+  body.in-game .visual-board {
+    margin: 10px auto
+  }
+
+  body.in-game .pie-svg {
+    width: clamp(96px, 22vh, 140px);
+    height: clamp(96px, 22vh, 140px)
+  }
+
+  body.in-game .clock-svg {
+    width: clamp(96px, 21vh, 138px);
+    height: clamp(96px, 21vh, 138px)
+  }
+
+  body.in-game .clock-mini-row {
+    margin: 6px auto
+  }
+
+  body.in-game .clock-mini-row .pie-svg {
+    width: clamp(90px, 19vh, 126px);
+    height: clamp(90px, 19vh, 126px)
+  }
+
+  body.in-game .day-badge {
+    margin-bottom: 6px;
+    padding: 4px 12px;
+    font-size: 12.5px
+  }
+
+  body.in-game .place-cards {
+    margin: 8px auto
+  }
+
+  body.in-game .place-card {
+    padding: 6px 11px;
+    font-size: 13.5px
+  }
+
+  body.in-game .visual-stage {
+    margin: 10px auto 4px
+  }
+
+  body.in-game .visuals {
+    gap: 9px;
+    margin: 4px auto 10px
+  }
+
+  body.in-game .group {
+    padding: 8px 11px;
+    min-width: 84px;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--theme-soft-edge)
+  }
+
+  body.in-game .group-items {
+    font-size: clamp(17px, 3vh, 21px);
+    gap: 2px 5px;
+    margin-bottom: 5px
+  }
+
+  body.in-game .group-foot {
+    font-size: 11px
+  }
+
+  body.in-game .visual-sum {
+    padding: 6px 12px;
+    font-size: 15px
+  }
+
+  body.in-game .answers {
+    gap: 10px;
+    margin: 14px auto 6px
+  }
+
+  body.in-game .answer,
+  body.class-mode.in-game .answer {
+    padding: clamp(8px, 1.6vh, 11px) 10px;
+    border-radius: 17px;
+    font-size: clamp(18px, 3vw, 28px);
+    box-shadow: 0 5px 0 var(--theme-answer-edge)
+  }
+
+  body.in-game .game-action-area {
+    margin-top: 4px
+  }
+
+  body.in-game .game-action-area.is-answered {
+    position: sticky;
+    bottom: 10px;
+    z-index: 20;
+    background: var(--theme-surface);
+    padding: 4px 8px 6px;
+    border-radius: 16px
+  }
+
+  body.in-game .feedback {
+    min-height: 20px;
+    font-size: 15.5px;
+    margin: 4px 0 2px
+  }
+
+  body.in-game #wNextBtn {
+    margin-top: 8px;
+    padding: 11px 22px;
+    font-size: 16px;
+    border-radius: 15px
+  }
+
+  body.in-game .paint-submit-btn {
+    margin-top: 6px;
+    padding: 10px 20px;
+    font-size: 15px
+  }
+
+  body.in-game .tables {
+    margin-top: 10px;
+    gap: 8px
+  }
+
+  body.in-game .table-btn {
+    padding: 11px 6px;
+    font-size: 18px;
+    border-radius: 15px
+  }
+}
+
+@media(min-width:761px) and (max-height:680px) {
+  body.in-game .game-card {
+    padding: 8px clamp(18px, 3vw, 28px)
+  }
+
+  body.in-game .question,
+  body.class-mode.in-game .question {
+    font-size: clamp(26px, 5.2vh, 40px);
+    margin: 5px 0
+  }
+
+  body.in-game .question.question-text,
+  body.class-mode.in-game .question.question-text {
+    font-size: clamp(18px, 3vh, 26px)
+  }
+
+  body.in-game .pie-svg {
+    width: clamp(84px, 18vh, 120px);
+    height: clamp(84px, 18vh, 120px)
+  }
+
+  body.in-game .clock-svg {
+    width: clamp(84px, 18vh, 120px);
+    height: clamp(84px, 18vh, 120px)
+  }
+
+  body.in-game .clock-mini-row .pie-svg {
+    width: clamp(76px, 16vh, 108px);
+    height: clamp(76px, 16vh, 108px)
+  }
+
+  body.in-game .visual-board {
+    margin: 5px auto
+  }
+
+  body.in-game .answers {
+    margin: 8px auto 4px
+  }
+
+  body.in-game .answer,
+  body.class-mode.in-game .answer {
+    padding: 6px 10px
+  }
+
+  body.in-game .feedback {
+    min-height: 18px;
+    margin: 2px 0
+  }
+
+  body.in-game #wNextBtn {
+    margin-top: 4px;
+    padding: 8px 20px
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

@@ -4,7 +4,8 @@
 
 ## اجرا
 
-فایل `index.html` را در مرورگر باز کنید.
+فایل `index.html` را در مرورگر باز کنید یا نسخهٔ آنلاین را ببینید:
+<https://naji78nasrollahi.github.io/shahre-riazi/>
 
 ## ساختار
 
